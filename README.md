@@ -30,6 +30,8 @@ Built and checked: Heltec V4, Heltec T114, RAK4631, RAK3401 (WisMesh 1W Booster)
 
 **Seeed Wio Tracker L1 1W:** its amplifier can be damaged by too much drive, so the SX1262 is capped at 2, about 0.1 W, whatever power is set. This is MeshCore's own fix (PR 4108). Files from firmware test 5 don't have it; don't use them on this board. Attach the antenna before powering on. Never run on a real board.
 
+**Power limits:** a board that sets `MAX_LORA_TX_POWER` never sends above it, whatever the app, `set tx` or a saved setting asks for. That is 9 on the ikoka 33 dBm boards, because Ebyte says the chip "cannot exceed 9dBm" there, and 20 on the 30 dBm ones. The LilyGO T-Beam 1W keeps the 800 µs amplifier ramp its maker asks for. Both arrived in firmware test 7 and have never run on a real board.
+
 Ready-made files are in [NOTORYX-Core-Ham-Releases](https://github.com/TheLogsAreScreaming/NOTORYX-Core-Ham-Releases/releases): [firmware test 4](https://github.com/TheLogsAreScreaming/NOTORYX-Core-Ham-Releases/releases/tag/v1.18.0-ham-test.4) for the 14 boards above, [firmware test 3](https://github.com/TheLogsAreScreaming/NOTORYX-Core-Ham-Releases/releases/tag/v1.18.0-ham-test.3) for the Station G2/G3 BLE companion, and the [test 6 release](https://github.com/TheLogsAreScreaming/NOTORYX-Core-Ham-Releases/releases/tag/v0.1.0-test.6) for the rest. Companion builds can also be flashed from the browser with the [web flasher](https://www.meshmayhem.org/hamwebflasher/). For ESP32 boards write the `-merged.bin` at `0x0`; for nRF52 boards double-tap reset and drag the `.uf2` onto the drive that appears.
 
 ```bash

@@ -141,7 +141,14 @@ bool CommonRadioPrefs::handleCommand(const char* command, uint32_t sender_timest
     return true;
   }
   if (memcmp(command, "set tx ", 7) == 0) {
-    setTxPower(atoi(&command[7]));
+    int dbm = atoi(&command[7]);
+  #ifdef MAX_LORA_TX_POWER
+    if (dbm > MAX_LORA_TX_POWER) {
+      sprintf(reply, "Error: max tx power is %d", (int)MAX_LORA_TX_POWER);
+      return true;
+    }
+  #endif
+    setTxPower(dbm);
     radio_driver.setTxPower(getTxPower());
     strcpy(reply, "OK");
     return true;
