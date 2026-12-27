@@ -51,6 +51,10 @@ void RadioLibWrapper::setTxPower(int8_t dbm) {
 #if defined(USE_LR2021)
   idle();
 #endif
+#ifdef MAX_LORA_TX_POWER
+  // Every power setting comes through here, saved ones included. Too much can damage an external PA.
+  if (dbm > MAX_LORA_TX_POWER) dbm = MAX_LORA_TX_POWER;
+#endif
   _radio->setOutputPower(dbm);
 }
 
