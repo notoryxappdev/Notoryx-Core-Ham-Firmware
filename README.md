@@ -146,6 +146,28 @@ They can also be managed via LoRa in the mobile app by using the Remote Manageme
 
 MeshCore is designed for devices listed in the [MeshCore Flasher](https://meshcore.io/flasher)
 
+<!-- disclaimer:start -->
+## Disclaimer
+
+### Radio use and FCC rules
+
+NOTORYX Ham firmware is for licensed US amateur radio operators only. It doesn't grant a license, coordinate a frequency or decide whether a transmission is legal. The control operator is responsible for everything the station sends, including automatic transmissions and relayed messages.
+
+- **License and call sign:** hold a license that covers the band, set your own call sign and stay within your privileges. Passing the firmware's call sign check doesn't prove you are licensed.
+- **No hidden meaning:** messages go out as plain text. Don't add encryption, code words or anything else meant to obscure the meaning of a message.
+- **Shared bands:** coordinate first, use the least power that works, and check the limits for 33 cm and 70 cm where you are, including exclusion areas and the 420–430 MHz limits near the Canadian border.
+- **Power and antennas:** a board with an amplifier can put out more than the power setting shows. Any estimate shown is not a measurement. Check RF exposure for your own station.
+- **Outside the United States:** this edition is built around US rules. Don't use it elsewhere without checking with your own regulator.
+
+Official references: [§ 97.113 (prohibited amateur transmissions)](https://www.ecfr.gov/current/title-47/section-97.113), [§ 97.119 (station identification)](https://www.ecfr.gov/current/title-47/section-97.119) and [§ 97.303 (frequency sharing)](https://www.ecfr.gov/current/title-47/section-97.303). This is general information, not legal advice or a ruling on your equipment.
+
+### Privacy and limits
+
+- **Nothing you send is private.** Messages go out as plain text with your call sign, and anyone can look up a call sign's license record.
+- **Not tested on the air.** Use it only on a bench with dummy loads or minimum power until it has been. Some boards have only been compiled, never flashed, and may not start. Back up your settings and keys before you flash.
+- **Not for emergencies or life safety.** Delivery and range are never guaranteed. Carry another way to call for help, such as a phone, a satellite messenger or a locator beacon.
+<!-- disclaimer:end -->
+
 ## 📜 License
 
 MeshCore is open-source software released under the MIT License. You are free to use, modify, and distribute it for personal and commercial projects.
